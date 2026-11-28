@@ -1,5 +1,6 @@
 import "./globals.css";
 import { absoluteSiteUrl, siteConfig } from "../site.config.mjs";
+import { copywriterSnippet } from "./copywriter-snippet";
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -57,6 +58,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: copywriterSnippet }} />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
